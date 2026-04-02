@@ -1,1 +1,1 @@
-MongoDB - Text File Containing Practice summary and commands used in MongoDB
+MongoDB - Text file containing practice summary and commands used in MongoDB
