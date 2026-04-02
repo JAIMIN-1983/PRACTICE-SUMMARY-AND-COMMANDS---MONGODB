@@ -1,0 +1,17 @@
+UPDATE QUETY OPERATIONS:
+1) db.employeeinfo.updateOne ({empno:30}, {$currentDate: {birthdate: true}}); // $curentDate operator
+2) db.employeeinfo.updateOne ({ sex: "male"}, {$inc: {empno: 3}}); // $inc operator
+3) db.employeeinfo.updateOne ({empno: 30}, {$rename: {"firstname": "name"}}); // $rename operator
+4) db.employeeinfo.updateOne ({empno: 30}, {$unset: {name: ""}}); // $unset operator
+5) db.studentinfo.updateOne ({rowno: 4}, {$set: {name: "Jaimin"}}); // $set operator`
+
+AGGREGATE PIPELINE:
+5) db.userinfo.aggregate ([{ $group {_id: "region", totalamount: {$sum: "amount"}}}]); // $group aggregate - sum, max, min, avg
+6) db.userinfo.aggregate ([{ $limit: 3}]); // $limit aggregate
+7) db.userinfo.aggregate ([{ $project: { customers: 1, total: 1, tax: {$multiply : ["$total", 0.10]}}}]); // $project aggregate
+8) db.userinfo.aggregate ([{ $sort: {customer:1}}); // $sort aggregate - 1 for ascending, -1 for descending
+9) db.studinfo.aggregate ([{ $match: {likes: {eq: 3}}]); // $match aggregate
+10)db.cinfo.aggregate ([{ $addFields: {fullName: {$concat: ["$firstname", " ", "$lastname"]}}}); // $addFields aggregate
+11)db.cinfo.aggregate ({$count: "totalstudents"}); // $count aggregate
+12)db.custinfo.aggregate ([{ $lookup: { from : "peopinfo", localField : "CustomerID", foreignField: "_id", as: "customerDetails"}}]); // $lookup aggregate
+13)db.sales.aggregate([{ $addFields: {totalSales: { $multiply: ["$quantity", "$price"]}}},{ $out: "totalSales"}]); // $out aggregate
